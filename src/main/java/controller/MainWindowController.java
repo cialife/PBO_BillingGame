@@ -100,6 +100,21 @@ public class MainWindowController {
     private Invoice invoice;
 
     @FXML
+    private TableView<Invoice> riwayatTable;
+    @FXML
+    private TableColumn<Invoice, String> colRiwayatNo;
+    @FXML
+    private TableColumn<Invoice, String> colRiwayatTanggal;
+    @FXML
+    private TableColumn<Invoice, String> colRiwayatMetode;
+    @FXML
+    private TableColumn<Invoice, String> colRiwayatTotal;
+    @FXML
+    private TextArea riwayatDetail;
+
+    private final ObservableList<Invoice> dataRiwayat = FXCollections.observableArrayList();
+
+    @FXML
     public void initialize() {
         colGameJudul.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getJudul()));
         colGameDeveloper
@@ -133,6 +148,17 @@ public class MainWindowController {
         keranjangTable.setItems(dataKeranjang);
 
         BoxMetodePembayaran.getItems().addAll("QRIS", "E-Wallet", "Transfer Bank");
+
+        colRiwayatNo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getInvoiceNo()));
+        colRiwayatTanggal.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTanggal()));
+        colRiwayatMetode.setCellValueFactory(
+                c -> new SimpleStringProperty(c.getValue().getPembayaran().getMetodePembayaran()));
+        colRiwayatTotal.setCellValueFactory(c -> new SimpleStringProperty(formatRupiah(c.getValue().getTotalTagihan())));
+        riwayatTable.setItems(dataRiwayat);
+        riwayatDetail.setEditable(false);
+        riwayatDetail.setStyle("-fx-font-family: 'Monospaced';");
+        riwayatTable.getSelectionModel().selectedItemProperty().addListener(
+                (obs, lama, baru) -> riwayatDetail.setText(baru == null ? "" : baru.getTeksInvoice()));
     }
 
     public void setPembeli(Pembeli pembeli) {
@@ -140,6 +166,7 @@ public class MainWindowController {
         lblUser.setText("Masuk sebagai: " + pembeli.getUsername());
         perbaruiPoin();
         muatProduk();
+        muatRiwayat();
         transaksiBaru();
     }
 
@@ -285,6 +312,7 @@ public class MainWindowController {
         }
 
         perbaruiPoin();
+        muatRiwayat();
         transaksiBaru();
         lblStatus.setText(">> Transaksi selesai. Poin Stream yang didapat: " + poinDidapat);
     }
@@ -336,6 +364,16 @@ public class MainWindowController {
         lblTotal.setText(formatRupiah(invoice.getTotalTagihan()));
     }
 
+    private void muatRiwayat() {
+        try {
+            dataRiwayat.setAll(InvoiceDAO.muatRiwayat(pembeli));
+            riwayatDetail.clear();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            lblStatus.setText("Status: Koneksi database gagal! " + e.getMessage());
+        }
+    }
+    
     private String formatRupiah(double nilai) {
         return String.format("Rp %,.0f", nilai);
     }

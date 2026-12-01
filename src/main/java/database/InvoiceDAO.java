@@ -1,5 +1,9 @@
 package main.java.database;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,6 +14,8 @@ import java.time.format.DateTimeFormatter;
 
 import main.java.model.Invoice;
 import main.java.model.ProdukDigital;
+import main.java.model.Pembayaran;
+import main.java.model.Pembeli;
 
 public class InvoiceDAO {
     private static final DateTimeFormatter FORMAT_TANGGAL = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
@@ -110,5 +116,39 @@ public class InvoiceDAO {
                 return rs.getInt(1);
             }
         }
+    }
+
+    // Riwayat pembelian satu pembeli, terbaru di atas.
+    // Harga memakai harga_saat_beli, jadi nominal lama tidak berubah walau harga produk diubah developer.
+    public static ArrayList<Invoice> muatRiwayat(Pembeli pembeli) throws SQLException {
+        String sql = "SELECT i.id, i.invoice_no, i.tanggal, m.metode_pembayaran, "
+                + "p.kode_produk, p.judul, ii.harga_saat_beli "
+                + "FROM invoice i "
+                + "JOIN pembeli b ON b.id = i.pembeli_id "
+                + "JOIN pembayaran m ON m.id = i.pembayaran_id "
+                + "JOIN invoice_item ii ON ii.invoice_id = i.id "
+                + "JOIN produk_digital p ON p.id = ii.produk_id "
+                + "WHERE LOWER(b.username) = LOWER(?) "
+                + "ORDER BY i.tanggal DESC, i.id DESC";
+        Map<Integer, Invoice> hasil = new LinkedHashMap<>();
+        try (Connection conn = PostgreSQLConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, pembeli.getUsername());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    int id = rs.getInt("id");
+                    Invoice inv = hasil.get(id);
+                    if (inv == null) {
+                        inv = new Invoice(rs.getString("invoice_no"),
+                                rs.getTimestamp("tanggal").toLocalDateTime().format(FORMAT_TANGGAL),
+                                pembeli, new Pembayaran(rs.getString("metode_pembayaran")));
+                        hasil.put(id, inv);
+                    }
+                    inv.tambahProduk(new ProdukDigital(rs.getString("kode_produk"),
+                            rs.getString("judul"), null, rs.getDouble("harga_saat_beli")));
+                }
+            }
+        }
+        return new ArrayList<>(hasil.values());
     }
 }
