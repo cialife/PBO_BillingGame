@@ -1,0 +1,41 @@
+===============================================================
+        Terima kasih atas transaksi terbarumu di Stream
+===============================================================
+Item di bawah ini telah ditambahkan ke Perpustakaan Stream-mu.
+
+POIN STREAM-MU: 265
+
+---------------------------------------------------------------
+Halloween
+   Subtotal (tanpa PPN)        : Rp 15,000
+   PPN di 11%                  : Rp 1,650
+   Total                       : Rp 16,650
+
+Plants VS Zombie
+   Subtotal (tanpa PPN)        : Rp 250,000
+   PPN di 11%                  : Rp 27,500
+   Total                       : Rp 277,500
+
+---------------------------------------------------------------
+Username                       : felicia07
+Invoice No                     : 20261124135530
+Tanggal dibuat                 : 24-11-2026 13:55:30
+---------------------------------------------------------------
+Subtotal (tanpa PPN)           : Rp 265,000
+PPN di 11%                     : Rp 29,150
+Total                          : Rp 294,150
+---------------------------------------------------------------
+Pesanan ini dipesan dari alamat IP:
+192.168.1.1
+Jakarta
+---------------------------------------------------------------
+Valve Corporation
+PO Box 1688
+Bellevue, WA 98009
+United States
+ID PPN: 021629266053000
+---------------------------------------------------------------
+Username                       : felicia07
+Metode Pembayaran              : Transfer Bank
+Total Transaksimu              : Rp 294,150
+===============================================================

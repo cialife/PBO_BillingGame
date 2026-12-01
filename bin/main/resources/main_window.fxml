@@ -24,6 +24,7 @@
                 <Region HBox.hgrow="ALWAYS" />
                 <Label fx:id="lblUser" text="Masuk sebagai:" />
                 <Label fx:id="lblPoin" text="Poin Stream: 0" />
+                <Button onAction="#handleProfil" styleClass="custom-button" text="Profil" />
                 <Button onAction="#handleLogout" styleClass="custom-button" text="Logout" />
                 <Button onAction="#handleKeluar" styleClass="custom-button" text="Keluar" />
             </children>

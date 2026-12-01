@@ -1,0 +1,41 @@
+===============================================================
+        Terima kasih atas transaksi terbarumu di Stream
+===============================================================
+Item di bawah ini telah ditambahkan ke Perpustakaan Stream-mu.
+
+POIN STREAM-MU: 565
+
+---------------------------------------------------------------
+Left 4 Dead 2
+   Subtotal (tanpa PPN)        : Rp 115,000
+   PPN di 11%                  : Rp 12,650
+   Total                       : Rp 127,650
+
+Monster Hunter: World - Iceborne
+   Subtotal (tanpa PPN)        : Rp 450,000
+   PPN di 11%                  : Rp 49,500
+   Total                       : Rp 499,500
+
+---------------------------------------------------------------
+Username                       : amel
+Invoice No                     : 20261124123959
+Tanggal dibuat                 : 24-11-2026 12:39:59
+---------------------------------------------------------------
+Subtotal (tanpa PPN)           : Rp 565,000
+PPN di 11%                     : Rp 62,150
+Total                          : Rp 627,150
+---------------------------------------------------------------
+Pesanan ini dipesan dari alamat IP:
+192.168.1.1
+Jakarta
+---------------------------------------------------------------
+Valve Corporation
+PO Box 1688
+Bellevue, WA 98009
+United States
+ID PPN: 021629266053000
+---------------------------------------------------------------
+Username                       : amel
+Metode Pembayaran              : QRIS
+Total Transaksimu              : Rp 627,150
+===============================================================

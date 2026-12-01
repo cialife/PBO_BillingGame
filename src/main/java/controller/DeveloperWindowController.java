@@ -338,6 +338,13 @@ public class DeveloperWindowController {
     }
 
     @FXML
+    private void handleProfil() {
+        if (ProfilDialog.tampilkan(developer)) {
+            lblStatus.setText(">> Profil berhasil diperbarui.");
+        }
+    }
+
+    @FXML
     private void handleLogout() {
         try {
             Main.tampilkanLogin((Stage) lblStatus.getScene().getWindow());

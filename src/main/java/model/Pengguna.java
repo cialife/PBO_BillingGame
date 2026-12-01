@@ -54,15 +54,15 @@ public abstract class Pengguna implements Login {
         return password;
     }
 
-    protected boolean usernameValid() {
+    public boolean usernameValid() {
         return username != null && POLA_USERNAME.matcher(username).matches();
     }
 
-    protected boolean emailValid() {
+    public boolean emailValid() {
         return email != null && POLA_EMAIL.matcher(email).matches();
     }
 
-    protected boolean passwordValid() {
+    public boolean passwordValid() {
         return password != null;
     }
 
