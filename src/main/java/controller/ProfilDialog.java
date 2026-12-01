@@ -37,6 +37,14 @@ public class ProfilDialog {
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(8);
+
+        javafx.scene.layout.ColumnConstraints kolomLabel = new javafx.scene.layout.ColumnConstraints();
+        javafx.scene.layout.ColumnConstraints kolomInput = new javafx.scene.layout.ColumnConstraints();
+        kolomInput.setMinWidth(280);
+        kolomInput.setPrefWidth(280);
+        kolomInput.setHgrow(javafx.scene.layout.Priority.ALWAYS);
+        grid.getColumnConstraints().addAll(kolomLabel, kolomInput);
+
         int baris = 0;
         grid.addRow(baris++, new Label("Username"), fUsername);
         if (developer) {

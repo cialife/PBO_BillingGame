@@ -1,0 +1,41 @@
+===============================================================
+        Terima kasih atas transaksi terbarumu di Stream
+===============================================================
+Item di bawah ini telah ditambahkan ke Perpustakaan Stream-mu.
+
+POIN STREAM-MU: 1946
+
+---------------------------------------------------------------
+Street Fighter 6
+   Subtotal (tanpa PPN)        : Rp 490,000
+   PPN di 11%                  : Rp 53,900
+   Total                       : Rp 543,900
+
+Street Fighter 6 Original Soundtrack
+   Subtotal (tanpa PPN)        : Rp 483,999
+   PPN di 11%                  : Rp 53,240
+   Total                       : Rp 537,239
+
+---------------------------------------------------------------
+Username                       : stream
+Invoice No                     : 20261201225536
+Tanggal dibuat                 : 01-12-2026 22:55:36
+---------------------------------------------------------------
+Subtotal (tanpa PPN)           : Rp 973,999
+PPN di 11%                     : Rp 107,140
+Total                          : Rp 1,081,139
+---------------------------------------------------------------
+Pesanan ini dipesan dari alamat IP:
+192.168.1.1
+Jakarta
+---------------------------------------------------------------
+Valve Corporation
+PO Box 1688
+Bellevue, WA 98009
+United States
+ID PPN: 021629266053000
+---------------------------------------------------------------
+Username                       : stream
+Metode Pembayaran              : Transfer Bank
+Total Transaksimu              : Rp 1,081,139
+===============================================================
